@@ -39,6 +39,8 @@ def problems(text: str) -> list:
         found.append("entry must not start or end with white space")
     if "\n" in text or "\r" in text:
         found.append("entry must be a single line")
+    if "  " in text:
+        found.append("entry must not hold doubled spaces (padding)")
     if not stripped.endswith("."):
         found.append("entry must end as one sentence")
     for word in ("Bitcoin", "AI", "2027"):
